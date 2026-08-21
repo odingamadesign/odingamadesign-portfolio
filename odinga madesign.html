@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Odinga Madesign | Engineering Your Vision</title>
+    <!-- Google Fonts & FontAwesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #0f172a;
+            --secondary: #3b82f6;
+            --accent: #f59e0b;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --text-color: #334155;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: var(--primary);
+            color: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .logo-container h1 {
+            font-size: 1.5rem;
+            color: #fff;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .logo-container span {
+            color: var(--secondary);
+            font-size: 0.8rem;
+            display: block;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: var(--secondary);
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.85)), url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #fff;
+            padding: 0 20px;
+            margin-top: 70px;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .hero h2 span {
+            color: var(--secondary);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin-bottom: 30px;
+            color: #cbd5e1;
+        }
+
+        .btn {
+            background: var(--secondary);
+            color: #fff;
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.3s ease, transform 0.2s;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background: #2563eb;
+            transform: translateY(-2px);
+        }
+
+        /* Sections General */
+        section {
+            padding: 100px 8% 80px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 50%;
+            height: 3px;
+            background: var(--secondary);
+            bottom: -10px;
+            left: 25%;
+        }
+
+        .section-title p {
+            color: #64748b;
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: #fff;
+            padding: 40px 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .service-card i {
+            font-size: 3rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        /* Portfolio / Gallery Section */
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: #e2e8f0;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--dark);
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--secondary);
+            color: #fff;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .portfolio-item {
+            background: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+
+        .portfolio-item img {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .portfolio-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .portfolio-info {
+            padding: 20px;
+        }
+
+        .portfolio-info span {
+            background: #e0f2fe;
+            color: var(--secondary);
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .portfolio-info h3 {
+            margin: 10px 0 5px;
+            font-size: 1.25rem;
+            color: var(--dark);
+        }
+
+        /* Contact Section */
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 50px;
+            background: #fff;
+            padding: 50px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .contact-info h3 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .contact-details {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .contact-details li {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+        }
+
+        .contact-details i {
+            font-size: 1.3rem;
+            color: var(--secondary);
+            background: #eff6ff;
+            padding: 12px;
+            border-radius: 50%;
+        }
+
+        .contact-form form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #cbd5e1;
+            border-radius: 5px;
+            outline: none;
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            height: 130px;
+            resize: vertical;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: var(--secondary);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: #94a3b8;
+            text-align: center;
+            padding: 30px 20px;
+            font-size: 0.95rem;
+        }
+
+        footer p span {
+            color: #fff;
+            font-weight: 600;
+        }
+
+        /* Responsive Design */
+        @media(max-width: 768px) {
+            nav ul {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: var(--primary);
+                padding: 20px;
+                text-align: center;
+                gap: 15px;
+            }
+            nav ul.show {
+                display: flex;
+            }
+            .menu-toggle {
+                display: block;
+            }
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navigation -->
+    <header>
+        <div class="logo-container">
+            <h1>ODINGA MADESIGN</h1>
+            <span>Engineering Your Vision</span>
+        </div>
+        <div class="menu-toggle" id="mobile-menu">
+            <i class="fas fa-bars"></i>
+        </div>
+        <nav>
+            <ul id="nav-list">
+                <li><a href="#home">Nyumbani</a></li>
+                <li><a href="#services">Hudhud Zetu</a></li>
+                <li><a href="#portfolio">Miradi (3D & 2D)</a></li>
+                <li><a href="#contact">Wasiliana Nasi</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <h2>Karibu <span>Odinga Madesign</span></h2>
+        <p>Tunatengeneza miundo ya kipekee ya majengo, ramani za kisasa za 2D na 3D, pamoja na usimamizi kamili wa ujenzi kwa viwango vya kitaifa na kimataifa.</p>
+        <a href="#contact" class="btn">Anza Mradi Wako Sasa</a>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <div class="section-title">
+            <h2>Huduma Zetu</h2>
+            <p>Tunakupa suluhisho kamili la ujenzi kuanzia wazo mpaka kukabidhiwa ufunguo</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <i class="fas fa-drafting-compass"></i>
+                <h3>Usanifu na Ramani (2D & 3D)</h3>
+                <p>Ubunifu wa kisasa wa michoro ya ramani za nyumba, biashara, na migahawa kupitia ArchiCAD na programu bora za 3D.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-cubes"></i>
+                <h3>Uhesabuji wa Vifaa (BOM)</h3>
+                <p>Upimaji sahihi wa kiasi cha vifaa vya ujenzi (Quantity Takeoff) ili kuepuka upotevu na kuokoa bajeti yako.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-hard-hat"></i>
+                <h3>Usimamizi wa Ujenzi</h3>
+                <p>Usimamizi wa karibu kwenye site ya ujenzi ili kuhakikisha ubora wa kiwango cha juu na ufuataji wa viwango vya kiagizaji.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" style="background-color: #f1f5f9;">
+        <div class="section-title">
+            <h2>Kazi Zetu (3D & 2D)</h2>
+            <p>Angalia baadhi ya miundo na picha za kazi zetu zilizobuniwa kwa ustadi mkubwa</p>
+        </div>
+
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="all">Zote</button>
+            <button class="filter-btn" data-filter="3d">Miundo ya 3D</button>
+            <button class="filter-btn" data-filter="2d">Ramani za 2D</button>
+        </div>
+
+        <div class="portfolio-grid">
+            <!-- Portfolio Item 1 -->
+            <div class="portfolio-item" data-category="3d">
+                <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=600&q=80" alt="Mgahawa wa Kisasa 3D">
+                <div class="portfolio-info">
+                    <span>Muundo wa 3D</span>
+                    <h3>Mgahawa wa Kisasa & Biashara</h3>
+                    <p>Muundo wa kipekee unaovutia kwa viwango vya kimataifa.</p>
+                </div>
+            </div>
+
+            <!-- Portfolio Item 2 -->
+            <div class="portfolio-item" data-category="3d">
+                <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=600&q=80" alt="Jengo la Makazi 3D">
+                <div class="portfolio-info">
+                    <span>Muundo wa 3D</span>
+                    <h3>Nyumba ya Kisasa ya Ghorofa</h3>
+                    <p>Ubunifu wa pande zote uliowekewa mandhari safi na taa za kuvutia.</p>
+                </div>
+            </div>
+
+            <!-- Portfolio Item 3 -->
+            <div class="portfolio-item" data-category="2d">
+                <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=600&q=80" alt="Ramani ya 2D">
+                <div class="portfolio-info">
+                    <span>Mpango wa 2D</span>
+                    <h3>Mpango Kamili wa Sakafu (Floor Plan)</h3>
+                    <p>Upangiliaji wa vyumba na nafasi kwa ufanisi mkubwa.</p>
+                </div>
+            </div>
+
+            <!-- Portfolio Item 4 -->
+            <div class="portfolio-item" data-category="3d">
+                <img src="https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=600&q=80" alt="Jiko na Sehemu ya Ndani">
+                <div class="portfolio-info">
+                    <span>Muundo wa 3D</span>
+                    <h3>Muundo wa Ndani (Interior Design)</h3>
+                    <p>Ubunifu wa dari, mwanga, na mpangilio wa vifaa vya ndani.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="section-title">
+            <h2>Wasiliana Nasi</h2>
+            <p>Tuko tayari kugeuza ndoto yako kuwa ukweli. Wasiliana nasi leo!</p>
+        </div>
+
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Mawasiliano ya Moja kwa Moja</h3>
+                <p>Una swali au unahitaji huduma ya ujenzi na usanifu? Tupigie au tutumie ujumbe kupitia:</p>
+                <ul class="contact-details">
+                    <li>
+                        <i class="fas fa-phone-alt"></i>
+                        <div>
+                            <strong>Simu:</strong><br>
+                            +255 692 979 192 / +255 762 979 190
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fab fa-whatsapp"></i>
+                        <div>
+                            <strong>WhatsApp:</strong><br>
+                            <a href="https://wa.me/255692979192" target="_blank" style="color:var(--secondary); text-decoration:none;">Fanya Mazungumzo WhatsApp</a>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <strong>Barua pepe:</strong><br>
+                            odingamadesign@gmail.com
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="contact-form">
+                <form id="form">
+                    <h3>Tutumie Ujumbe</h3>
+                    <div class="form-group">
+                        <input type="text" placeholder="Jina Lako Kamili" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" placeholder="Barua Pepe Yako" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea placeholder="Andika ujumbe wako au maelezo ya mradi wako..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn">Tuma Ujumbe</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 <span>Odinga Madesign</span>. Engineering Your Vision. Haki zote zimehifadhiwa.</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Toggle mobile menu
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navList = document.getElementById('nav-list');
+
+        mobileMenu.addEventListener('click', () => {
+            navList.classList.toggle('show');
+        });
+
+        // Portfolio Filtering
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from all buttons
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const filter = btn.getAttribute('data-filter');
+
+                portfolioItems.forEach(item => {
+                    if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Contact Form Submission Action
+        const contactForm = document.getElementById('form');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Asante sana! Ujumbe wako umepokelewa na Odinga Madesign. Tutawasiliana nawe hivi karibuni.');
+            contactForm.reset();
+        });
+    </script>
+</body>
+</html>
+
